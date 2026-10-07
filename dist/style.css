@@ -51,3 +51,41 @@ header{display:none}.scene{scrollbar-width:thin;scrollbar-color:#7692b455 transp
  #charmNote.skill-list{padding:12px 8px 2px;gap:6px}
  #charmNote.skill-list li{font-size:8px}
 }
+
+/* Motion polish after desktop/mobile visual audit. Purely presentational. */
+.portal-stage{animation:portalBreathe 7.5s cubic-bezier(.45,0,.25,1) infinite}
+.portal-rings{animation:portalRingDrift 18s linear infinite;will-change:transform}
+.portal-rings:after{animation:portalRingPulse 7s ease-in-out infinite}
+.satellite-one{animation:satelliteFloatOne 8s ease-in-out infinite}
+.satellite-two{animation:satelliteFloatTwo 9.5s ease-in-out infinite}
+.portal-photo{box-shadow:0 34px 110px #0009,0 0 65px #6d9bd21a}
+.portal-photo:after{content:'';position:absolute;inset:-35%;background:linear-gradient(120deg,transparent 42%,#d7e8ff24 50%,transparent 58%);transform:translateX(-48%) rotate(8deg);animation:portalSheen 8s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+.portal-caption .portal-name{animation:titleGlow 5.5s ease-in-out infinite}
+.scene.active>*{animation-duration:1.25s}
+.greeting-photo,.featured-photo,.memory-photo,.player{transition:transform .65s var(--ease),box-shadow .65s var(--ease),filter .65s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+ .greeting-photo:hover{transform:translateY(-8px) scale(1.012);filter:saturate(1.04);box-shadow:0 28px 80px #0006}
+ .featured-photo:hover{transform:translateY(-6px);box-shadow:0 28px 80px #0005}
+ .memory-photo:hover{transform:translateY(-8px) rotate(var(--r,0deg)) scale(1.025);z-index:8}
+ .player:hover{transform:rotate(2.5deg) translateY(-7px) scale(1.018);box-shadow:0 42px 110px #0008,0 0 65px #7fa9dc22}
+}
+.player{overflow:hidden}
+.player:after{content:'';position:absolute;inset:-45%;background:linear-gradient(115deg,transparent 43%,#eff7ff1c 50%,transparent 57%);transform:translateX(-55%) rotate(10deg);transition:transform 1.2s var(--ease);pointer-events:none;z-index:3}
+@media(hover:hover) and (pointer:fine){.player:hover:after{transform:translateX(55%) rotate(10deg)}}
+.wish-copy h2,.gift-intro h2,.gift-choices h2{text-wrap:balance}
+@keyframes portalBreathe{0%,100%{scale:1}50%{scale:1.014}}
+@keyframes portalRingDrift{to{transform:rotate(335deg)}}
+@keyframes portalRingPulse{0%,100%{opacity:.45;scale:1}50%{opacity:.9;scale:1.035}}
+@keyframes satelliteFloatOne{0%,100%{translate:var(--sx,0px) var(--sy,0px)}50%{translate:calc(var(--sx,0px) - 4px) calc(var(--sy,0px) - 10px)}}
+@keyframes satelliteFloatTwo{0%,100%{translate:var(--sx,0px) var(--sy,0px)}50%{translate:calc(var(--sx,0px) + 5px) calc(var(--sy,0px) + 9px)}}
+@keyframes portalSheen{0%,58%,100%{transform:translateX(-55%) rotate(8deg);opacity:0}68%{opacity:.65}82%{transform:translateX(55%) rotate(8deg);opacity:0}}
+@keyframes titleGlow{0%,100%{text-shadow:0 8px 28px #0008,0 0 0 #a7cfff00}50%{text-shadow:0 8px 28px #0008,0 0 24px #a7cfff18}}
+@media(max-width:650px){
+ .portal-stage{animation-duration:8.5s}
+ .satellite-one{animation-duration:9s}.satellite-two{animation-duration:10.5s}
+ .portal-photo:after{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+ .portal-stage,.portal-rings,.portal-rings:after,.satellite-one,.satellite-two,.portal-photo:after,.portal-caption .portal-name{animation:none!important}
+ .greeting-photo,.featured-photo,.memory-photo,.player{transition:none!important}
+}
