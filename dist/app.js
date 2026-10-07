@@ -48,7 +48,7 @@ $('#player').addEventListener('click',e=>{if(!e.target.closest('button'))openPla
 function celebrate(){if(!moving)return;const box=$('#celebration');for(let i=0;i<24;i++){const s=document.createElement('i');s.className='spark';const a=i/24*Math.PI*2,d=140+(i%4)*45;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');box.append(s);setTimeout(()=>s.remove(),2000)}}
 
 // Gift progress persists separately from scene navigation. A normal refresh or replay cannot unlock a decision.
-const STORAGE_KEY='nisrina-birthday-2026:gift-decision:v1';let giftState=E.normalizeGift(null),storageAvailable=true,pendingGift=null,confirming=false,accepting=false,declines=0;
+const STORAGE_KEY='nisrina-birthday-2026:gift-decision:final-v2';try{localStorage.removeItem('nisrina-birthday-2026:gift-decision:v1')}catch{}let giftState=E.normalizeGift(null),storageAvailable=true,pendingGift=null,confirming=false,accepting=false,declines=0;
 function readStored(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return E.normalizeGift(null);return E.normalizeGift(JSON.parse(raw))}catch{storageAvailable=false;return null}}
 function persist(next){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(JSON.stringify(saved)!==JSON.stringify(next))throw Error('Storage verification');storageAvailable=true;return true}catch{storageAvailable=false;return false}}
 const stored=readStored();if(stored)giftState=stored;try{const probe=STORAGE_KEY+':probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch{storageAvailable=false}
